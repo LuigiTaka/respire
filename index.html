@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Cronômetro de respiração minimalista para práticas de meditação e exercícios de respiração. Controle seu tempo de forma simples e elegante.">
+    <meta name="keywords" content="respiração, meditação, cronômetro, mindfulness, bem-estar, saúde mental, técnica 4-7-8, box breathing">
+    <meta name="author" content="Breath Timer">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://respire.luigimendeszanchett.com.br">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://respire.luigimendeszanchett.com.br">
+    <meta property="og:title" content="Breath - Cronômetro de Respiração Minimalista">
+    <meta property="og:description" content="Ferramenta minimalista para práticas de respiração e meditação. Técnicas 4-7-8 e respiração box.">
+    <meta property="og:image" content="https://respire.luigimendeszanchett.com.br/og-image.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="rhttps://respire.luigimendeszanchett.com.br">
+    <meta property="twitter:title" content="Breath - Cronômetro de Respiração Minimalista">
+    <meta property="twitter:description" content="Ferramenta minimalista para práticas de respiração e meditação.">
+    <meta property="twitter:image" content="https://respire.luigimendeszanchett.com.br/og-image.png">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Breath">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <title>Breath - Cronômetro de Respiração</title>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Breath Timer",
+      "description": "Cronômetro minimalista para práticas de respiração e meditação",
+      "url": "https://respire.luigimendeszanchett.com.br",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "ratingCount": "1"
+      }
+    }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            touch-action: manipulation;
+        }
+
+        /* Ícone de informação */
+        .info-button {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .info-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+        }
+
+        /* Cronômetro */
+        .timer-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            cursor: pointer;
+        }
+
+        .circle-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .circle-svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+        }
+
+        .circle-progress {
+            fill: none;
+            stroke: white;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 880;
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset 0.8s ease-out;
+            will-change: stroke-dashoffset;
+        }
+
+        .time-display {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            user-select: none;
+        }
+
+        /* Indicador de intervalos */
+        .intervals-indicator {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .interval-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .interval-dot.active {
+            background: white;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .interval-dot.completed {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .intervals-text {
+            color: white;
+            font-size: 12px;
+            font-weight: 300;
+            margin-left: 10px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Configuração de intervalos discreta */
+        .intervals-config {
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 11px;
+            font-weight: 300;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .intervals-count {
+            position: absolute;
+            bottom: -130px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 10px;
+            font-weight: 300;
+            text-align: center;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .intervals-config.show {
+            opacity: 1;
+        }
+
+        .intervals-config .interval-sequence {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        .intervals-config .interval-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 10px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .intervals-config .interval-item.current {
+            background: rgba(255, 255, 255, 0.3);
+            font-weight: 500;
+        }
+
+        .pulse {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.95;
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.005);
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .modal-content h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .modal-content p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .modal-content ul {
+            color: #555;
+            line-height: 1.8;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content kbd {
+            background: #f4f4f4;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        /* Configuração de Intervalos */
+        .config-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .interval-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .interval-input-container input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .interval-input-container input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .interval-input-container button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .interval-input-container button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .intervals-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .interval-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .interval-tag button {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .interval-tag button:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .no-intervals-message {
+            color: #999;
+            font-style: italic;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Botões de Modalidades */
+        .preset-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .preset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .preset-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .circle-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .time-display {
+                font-size: 36px;
+            }
+
+            .info-button {
+                width: 45px;
+                height: 45px;
+                top: 20px;
+                right: 20px;
+                font-size: 20px;
+            }
+
+            .modal-content {
+                padding: 30px;
+            }
+
+            .modal-content h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .circle-container {
+                width: 200px;
+                height: 200px;
+            }
+
+            .time-display {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #667eea; color: white; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; font-family: sans-serif;">
+            <div>
+                <h1>JavaScript Necessário</h1>
+                <p>Este aplicativo requer JavaScript para funcionar. Por favor, habilite JavaScript no seu navegador.</p>
+            </div>
+        </div>
+    </noscript>
+    
+    <!-- Botão de Informação -->
+    <button class="info-button" id="infoBtn" aria-label="Abrir informações e configurações">ⓘ</button>
+
+    <!-- Cronômetro -->
+    <div class="timer-container" role="button" tabindex="0" aria-label="Cronômetro de respiração - Clique para iniciar/pausar, duplo clique para reiniciar">
+        <div class="circle-container">
+            <svg class="circle-svg" viewBox="0 0 300 300" aria-hidden="true">
+                <circle class="circle-bg" cx="150" cy="150" r="140"></circle>
+                <circle class="circle-progress" cx="150" cy="150" r="140" id="progressCircle"></circle>
+            </svg>
+            <div class="time-display pulse" id="timeDisplay" aria-live="polite" aria-atomic="true">00:00:00</div>
+        </div>
+        <div class="intervals-indicator" id="intervalsIndicator" style="display: none;">
+            <div class="intervals-dots" id="intervalsDots"></div>
+            <div class="intervals-text" id="intervalsText"></div>
+        </div>
+        <div class="intervals-config" id="intervalsConfig">
+            <div>Intervalos configurados:</div>
+            <div class="interval-sequence" id="intervalSequence"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Informações -->
+    <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal" aria-label="Fechar modal">×</button>
+            <h2 id="modalTitle">🌬️ Breath Timer</h2>
+            <p>Um cronômetro minimalista projetado para auxiliar suas práticas de respiração e meditação.</p>
+            
+            <h3>Como usar</h3>
+            <ul>
+                <li><strong>Iniciar/Pausar:</strong> Clique no cronômetro</li>
+                <li><strong>Reiniciar:</strong> Pressione <kbd>Espaço</kbd> ou dê duplo clique no cronômetro</li>
+            </ul>
+
+            <h3>Benefícios da Respiração Consciente</h3>
+            <p>Práticas regulares de respiração consciente podem:</p>
+            <ul>
+                <li>Reduzir estresse e ansiedade</li>
+                <li>Melhorar o foco e concentração</li>
+                <li>Promover relaxamento profundo</li>
+                <li>Equilibrar o sistema nervoso</li>
+                <li>Aumentar a consciência corporal</li>
+            </ul>
+
+            <h3>Dicas</h3>
+            <p>Para uma prática efetiva:</p>
+            <ul>
+                <li>Encontre um lugar tranquilo e confortável</li>
+                <li>Mantenha uma postura ereta mas relaxada</li>
+                <li>Respire profundamente pelo nariz</li>
+                <li>Foque sua atenção no movimento da respiração</li>
+            </ul>
+
+            <h3>⚙️ Configurar Intervalos de Reset</h3>
+            <div class="config-section">
+                <p style="margin-bottom: 15px; color: #666;">Configure em quantos segundos o cronômetro deve reiniciar automaticamente:</p>
+                
+                <!-- Botões de Modalidades -->
+                <div class="preset-buttons">
+                    <button class="preset-btn" id="preset5s">🌊 Respiração 5s</button>
+                    <button class="preset-btn" id="preset478">✨ Técnica 4-7-8</button>
+                </div>
+
+                <div class="interval-input-container">
+                    <input type="number" id="intervalInput" placeholder="Ex: 4, 5, 7, 8..." min="1" max="3600">
+                    <button id="addIntervalBtn">Adicionar</button>
+                </div>
+                <div class="intervals-list" id="intervalsList">
+                    <div class="no-intervals-message">Nenhum intervalo configurado</div>
+                </div>
+            </div>
+
+            <p style="margin-top: 30px; text-align: center; color: #999; font-size: 14px;">
+                Respire. Relaxe. Renove.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Elementos
+        const timeDisplay = document.getElementById('timeDisplay');
+        const progressCircle = document.getElementById('progressCircle');
+        const infoBtn = document.getElementById('infoBtn');
+        const infoModal = document.getElementById('infoModal');
+        const closeModal = document.getElementById('closeModal');
+        const timerContainer = document.querySelector('.timer-container');
+        const intervalInput = document.getElementById('intervalInput');
+        const addIntervalBtn = document.getElementById('addIntervalBtn');
+        const intervalsList = document.getElementById('intervalsList');
+        const preset5sBtn = document.getElementById('preset5s');
+        const preset478Btn = document.getElementById('preset478');
+        const intervalsIndicator = document.getElementById('intervalsIndicator');
+        const intervalsDots = document.getElementById('intervalsDots');
+        const intervalsText = document.getElementById('intervalsText');
+        const intervalsConfig = document.getElementById('intervalsConfig');
+        const intervalSequence = document.getElementById('intervalSequence');
+
+        // Estado do cronômetro
+        let seconds = 0;
+        let isRunning = false;
+        let intervalId = null;
+
+        // Intervalos de reset automático
+        let resetIntervals = [];
+        let currentIntervalIndex = 0;
+        let currentTargetInterval = 0;
+
+        // Controle de duplo clique
+        let lastClickTime = 0;
+
+        // Constantes para o círculo
+        const CIRCLE_CIRCUMFERENCE = 880; // 2 * PI * r (r = 140)
+
+        // Formatar tempo
+        function formatTime(totalSeconds) {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // Atualizar círculo de progresso
+        function updateCircle() {
+            let progress;
+            if (resetIntervals.length > 0 && currentTargetInterval > 0) {
+                // Usar o intervalo atual como base
+                progress = seconds / currentTargetInterval;
+            } else {
+                // Fallback para 60 segundos
+                progress = (seconds % 60) / 60;
+            }
+            const offset = CIRCLE_CIRCUMFERENCE * (1 - progress);
+            progressCircle.style.strokeDashoffset = offset;
+        }
+
+        // Atualizar display
+        function updateDisplay() {
+            timeDisplay.textContent = formatTime(seconds);
+            updateCircle();
+        }
+
+        // Atualizar indicador de intervalos
+        function updateIntervalsIndicator() {
+            if (resetIntervals.length === 0) {
+                intervalsIndicator.style.display = 'none';
+                intervalsConfig.classList.remove('show');
+                return;
+            }
+
+            intervalsIndicator.style.display = 'flex';
+            
+            // Ordenar intervalos para exibição
+            const sortedIntervals = [...resetIntervals].sort((a, b) => a - b);
+            
+            // Limpar dots existentes
+            intervalsDots.innerHTML = '';
+            
+            // Criar dots para cada intervalo
+            sortedIntervals.forEach((interval, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'interval-dot';
+                
+                // Marcar como ativo se for o intervalo atual
+                if (interval === currentTargetInterval) {
+                    dot.classList.add('active');
+                }
+                
+                // Marcar como completado se já passou
+                if (index < currentIntervalIndex) {
+                    dot.classList.add('completed');
+                }
+                
+                intervalsDots.appendChild(dot);
+            });
+            
+            // Atualizar texto
+            if (currentTargetInterval > 0) {
+                intervalsText.textContent = `${seconds}/${currentTargetInterval}s`;
+            } else {
+                intervalsText.textContent = '';
+            }
+        }
+
+        // Atualizar configuração discreta de intervalos
+        function updateIntervalsConfig() {
+            if (resetIntervals.length === 0) {
+                intervalsConfig.classList.remove('show');
+                return;
+            }
+
+            intervalsConfig.classList.add('show');
+            
+            // Ordenar intervalos
+            const sortedIntervals = [...resetIntervals].sort((a, b) => a - b);
+            
+            // Limpar sequência existente
+            intervalSequence.innerHTML = '';
+            
+            // Criar itens para cada intervalo
+            sortedIntervals.forEach((interval, index) => {
+                const item = document.createElement('div');
+                item.className = 'interval-item';
+                item.textContent = `${interval}s`;
+                
+                // Marcar como atual se for o intervalo sendo executado
+                if (interval === currentTargetInterval) {
+                    item.classList.add('current');
+                }
+                
+                intervalSequence.appendChild(item);
+            });
+        }
+
+        // Iniciar cronômetro
+        function startTimer() {
+            if (!isRunning) {
+                isRunning = true;
+                
+                // Definir intervalo atual se não estiver definido
+                if (currentTargetInterval === 0 && resetIntervals.length > 0) {
+                    const sortedIntervals = [...resetIntervals].sort((a, b) => a - b);
+                    currentTargetInterval = sortedIntervals[0];
+                    currentIntervalIndex = 0;
+                }
+                
+                updateIntervalsIndicator();
+                updateIntervalsConfig();
+                
+                intervalId = setInterval(() => {
+                    seconds++;
+                    updateDisplay();
+                    updateIntervalsIndicator();
+                    updateIntervalsConfig();
+                    
+                    // Verificar se chegou no intervalo atual
+                    if (resetIntervals.length > 0 && seconds >= currentTargetInterval) {
+                        pauseTimer();
+                        setTimeout(() => {
+                            // Avançar para o próximo intervalo
+                            const sortedIntervals = [...resetIntervals].sort((a, b) => a - b);
+                            currentIntervalIndex = (currentIntervalIndex + 1) % sortedIntervals.length;
+                            currentTargetInterval = sortedIntervals[currentIntervalIndex];
+                            
+                            // Resetar apenas os segundos, sem zerar os índices
+                            seconds = 0;
+                            updateDisplay();
+                            updateIntervalsIndicator();
+                            updateIntervalsConfig();
+                            startTimer();
+                        }, 1000);
+                    }
+                }, 1000);
+            }
+        }
+
+        // Pausar cronômetro
+        function pauseTimer() {
+            isRunning = false;
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+        }
+
+        // Resetar cronômetro
+        function resetTimer() {
+            pauseTimer();
+            seconds = 0;
+            currentTargetInterval = 0;
+            currentIntervalIndex = 0;
+            updateDisplay();
+            updateIntervalsIndicator();
+            updateIntervalsConfig();
+        }
+
+        // Toggle cronômetro (iniciar/pausar)
+        function toggleTimer() {
+            if (isRunning) {
+                pauseTimer();
+            } else {
+                if (seconds === 0) {
+                    // Se está em 0, inicia
+                    startTimer();
+                } else {
+                    // Se já tem tempo, continua
+                    startTimer();
+                }
+            }
+        }
+
+
+        // Gerenciamento de Intervalos
+        function renderIntervals() {
+            intervalsList.innerHTML = '';
+            
+            if (resetIntervals.length === 0) {
+                intervalsList.innerHTML = '<div class="no-intervals-message">Nenhum intervalo configurado</div>';
+                return;
+            }
+
+            // Ordenar intervalos
+            const sortedIntervals = [...resetIntervals].sort((a, b) => a - b);
+
+            sortedIntervals.forEach(interval => {
+                const tag = document.createElement('div');
+                tag.className = 'interval-tag';
+                
+                const span = document.createElement('span');
+                span.textContent = `${interval}s`;
+                
+                const button = document.createElement('button');
+                button.textContent = '×';
+                button.setAttribute('aria-label', `Remover intervalo de ${interval} segundos`);
+                button.addEventListener('click', () => removeInterval(interval));
+                
+                tag.appendChild(span);
+                tag.appendChild(button);
+                intervalsList.appendChild(tag);
+            });
+        
+        }
+
+        function addInterval() {
+            const value = parseInt(intervalInput.value);
+            
+            if (!value || value < 1 || value > 3600) {
+                alert('Por favor, insira um valor entre 1 e 3600 segundos.');
+                return;
+            }
+
+            if (resetIntervals.includes(value)) {
+                alert('Este intervalo já foi adicionado.');
+                return;
+            }
+
+            resetIntervals.push(value);
+            renderIntervals();
+            updateIntervalsIndicator();
+            updateIntervalsConfig();
+            intervalInput.value = '';
+            intervalInput.focus();
+
+            // Salvar no localStorage
+            saveIntervals();
+        }
+
+        function removeInterval(value) {
+            resetIntervals = resetIntervals.filter(interval => interval !== value);
+            renderIntervals();
+            updateIntervalsIndicator();
+            saveIntervals();
+        }
+
+        function saveIntervals() {
+            try {
+                localStorage.setItem('breathTimerIntervals', JSON.stringify(resetIntervals));
+            } catch (e) {
+                console.warn('Não foi possível salvar intervalos no localStorage:', e);
+            }
+        }
+
+        function loadIntervals() {
+            try {
+                const saved = localStorage.getItem('breathTimerIntervals');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        resetIntervals = parsed.filter(val => typeof val === 'number' && val > 0 && val <= 3600);
+                        renderIntervals();
+                        updateIntervalsIndicator();
+                    }
+                }
+            } catch (e) {
+                console.warn('Não foi possível carregar intervalos do localStorage:', e);
+                resetIntervals = [];
+            }
+        }
+
+        // Modalidades Pré-configuradas
+        function setPreset5s() {
+            resetIntervals = [5];
+            renderIntervals();
+            saveIntervals();
+        }
+
+        function setPreset478() {
+            resetIntervals = [4, 7, 8];
+            renderIntervals();
+            saveIntervals();
+        }
+
+        // Event Listeners
+        // Tecla Espaço - sempre reinicia
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                resetTimer();
+                startTimer();
+            }
+        });
+
+        // Clique no cronômetro (duplo clique reinicia, clique simples toggle)
+        function handleTimerInteraction() {
+            const currentTime = Date.now();
+            const timeDiff = currentTime - lastClickTime;
+
+            // Se clicou duas vezes em menos de 400ms, é duplo clique
+            if (timeDiff < 400 && timeDiff > 0) {
+                // Duplo clique - reinicia
+                resetTimer();
+                startTimer();
+                lastClickTime = 0; // Reset para evitar triplo clique
+            } else {
+                // Clique simples - toggle
+                toggleTimer();
+                lastClickTime = currentTime;
+            }
+        }
+
+        timerContainer.addEventListener('click', handleTimerInteraction);
+        
+        // Suporte a teclado no cronômetro
+        timerContainer.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleTimerInteraction();
+            }
+        });
+
+        // Modal
+        infoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            infoModal.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', () => {
+            infoModal.classList.remove('active');
+        });
+
+        infoModal.addEventListener('click', (e) => {
+            if (e.target === infoModal) {
+                infoModal.classList.remove('active');
+            }
+        });
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && infoModal.classList.contains('active')) {
+                infoModal.classList.remove('active');
+            }
+        });
+
+        // Intervalos - Adicionar
+        addIntervalBtn.addEventListener('click', addInterval);
+
+        // Intervalos - Enter no input
+        intervalInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addInterval();
+            }
+        });
+
+        // Presets
+        preset5sBtn.addEventListener('click', setPreset5s);
+        preset478Btn.addEventListener('click', setPreset478);
+
+        // Inicialização
+        updateDisplay();
+        loadIntervals();
+    </script>
+</body>
+</html>
