@@ -7,21 +7,21 @@
     <!-- SEO Meta Tags -->
     <meta name="description" content="Cronômetro de respiração minimalista para práticas de meditação e exercícios de respiração. Controle seu tempo de forma simples e elegante.">
     <meta name="keywords" content="respiração, meditação, cronômetro, mindfulness, bem-estar, saúde mental, técnica 4-7-8, box breathing">
-    <meta name="author" content="Breath Timer">
+    <meta name="author" content="Respire">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://respire.luigimendeszanchett.com.br">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://respire.luigimendeszanchett.com.br">
-    <meta property="og:title" content="Breath - Cronômetro de Respiração Minimalista">
+    <meta property="og:title" content="Respire - Cronômetro de Respiração Minimalista">
     <meta property="og:description" content="Ferramenta minimalista para práticas de respiração e meditação. Técnicas 4-7-8 e respiração box.">
     <meta property="og:image" content="https://respire.luigimendeszanchett.com.br/og-image.png">
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="rhttps://respire.luigimendeszanchett.com.br">
-    <meta property="twitter:title" content="Breath - Cronômetro de Respiração Minimalista">
+    <meta property="twitter:title" content="Respire - Cronômetro de Respiração Minimalista">
     <meta property="twitter:description" content="Ferramenta minimalista para práticas de respiração e meditação.">
     <meta property="twitter:image" content="https://respire.luigimendeszanchett.com.br/og-image.png">
     
@@ -29,21 +29,21 @@
     <meta name="theme-color" content="#667eea">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Breath">
+    <meta name="apple-mobile-web-app-title" content="Respire">
     
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
     
-    <title>Breath - Cronômetro de Respiração</title>
+    <title>Respire - Cronômetro de Respiração</title>
     
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Breath Timer",
+      "name": "Respire Timer",
       "description": "Cronômetro minimalista para práticas de respiração e meditação",
       "url": "https://respire.luigimendeszanchett.com.br",
       "applicationCategory": "HealthApplication",
@@ -482,6 +482,58 @@
             padding: 10px;
         }
 
+        /* Configuração de Áudio */
+        .audio-config {
+            padding: 15px 0;
+        }
+
+        .audio-toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .audio-toggle {
+            display: none;
+        }
+
+        .toggle-slider {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background: #e0e0e0;
+            border-radius: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .audio-toggle:checked + .toggle-slider {
+            background: #667eea;
+        }
+
+        .audio-toggle:checked + .toggle-slider::before {
+            transform: translateX(24px);
+        }
+
+        .toggle-text {
+            font-weight: 500;
+            color: #555;
+        }
+
         /* Botões de Modalidades */
         .preset-buttons {
             display: flex;
@@ -590,7 +642,7 @@
     <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
             <button class="modal-close" id="closeModal" aria-label="Fechar modal">×</button>
-            <h2 id="modalTitle">🌬️ Breath Timer</h2>
+            <h2 id="modalTitle">🌬️ Respire</h2>
             <p>Um cronômetro minimalista projetado para auxiliar suas práticas de respiração e meditação.</p>
             
             <h3>Como usar</h3>
@@ -617,6 +669,27 @@
                 <li>Respire profundamente pelo nariz</li>
                 <li>Foque sua atenção no movimento da respiração</li>
             </ul>
+
+            <h3>🔊 Configurações de Áudio e Vibração</h3>
+            <div class="config-section">
+                <p style="margin-bottom: 15px; color: #666; font-size: 14px;">
+                    <strong>🎧 Batidas Binaurais:</strong> Quando ativado, o áudio produz batidas binaurais em 5 Hz (ondas theta) com tons guia de 174 Hz (frequência Solfeggio). Use fones de ouvido para melhor experiência. As batidas binaurais promovem relaxamento profundo e meditação.
+                </p>
+                <div class="audio-config">
+                    <label class="audio-toggle-label">
+                        <input type="checkbox" id="audioToggle" class="audio-toggle">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-text">Ativar batidas binaurais durante a respiração</span>
+                    </label>
+                </div>
+                <div class="audio-config">
+                    <label class="audio-toggle-label">
+                        <input type="checkbox" id="vibrationToggle" class="audio-toggle">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-text">Vibrar ao final de cada intervalo</span>
+                    </label>
+                </div>
+            </div>
 
             <h3>⚙️ Configurar Intervalos de Reset</h3>
             <div class="config-section">
@@ -661,6 +734,8 @@
         const intervalsText = document.getElementById('intervalsText');
         const intervalsConfig = document.getElementById('intervalsConfig');
         const intervalSequence = document.getElementById('intervalSequence');
+        const audioToggle = document.getElementById('audioToggle');
+        const vibrationToggle = document.getElementById('vibrationToggle');
 
         // Estado do cronômetro
         let seconds = 0;
@@ -675,6 +750,15 @@
         // Controle de duplo clique
         let lastClickTime = 0;
 
+        // Controle de áudio e vibração
+        let audioEnabled = false;
+        let vibrationEnabled = false;
+        let audioContext = null;
+        let binauralOscillatorLeft = null;
+        let binauralOscillatorRight = null;
+        let binauralGainNode = null;
+        let isBinauralPlaying = false;
+
         // Constantes para o círculo
         const CIRCLE_CIRCUMFERENCE = 880; // 2 * PI * r (r = 140)
 
@@ -685,6 +769,147 @@
             const secs = totalSeconds % 60;
             
             return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // Função para tocar som suave ao final do timer
+        function playTimerSound() {
+            if (!audioEnabled || !audioContext) return;
+
+            try {
+                // Criar oscilador para um tom suave
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                // Conectar os nós
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Configurar o som (tom suave de 400Hz - menos agudo)
+                oscillator.frequency.setValueAtTime(445, audioContext.currentTime);
+                oscillator.type = 'sine';
+                
+                // Configurar envelope com fade in de 0.7 segundos
+                const now = audioContext.currentTime;
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.03, now + 0.7); // Fade in de 0.7 segundos com volume ainda menor
+                gainNode.gain.linearRampToValueAtTime(0.03, now + 1.0);  // Manter volume constante baixo
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 1.4); // Fade out de 0.4 segundo
+                
+                // Tocar por 1.4 segundos - com fade out prolongado
+                // oscillator.start(now);
+                // oscillator.stop(now + 1.4);
+            } catch (e) {
+                console.warn('Erro ao reproduzir som:', e);
+            }
+        }
+
+        // Função para vibrar o dispositivo
+        function vibrateDevice() {
+            if (!vibrationEnabled || !navigator.vibrate) return;
+
+            try {
+                // Vibração suave: 200ms vibra, 100ms pausa, 200ms vibra
+                navigator.vibrate([200, 100, 200]);
+            } catch (e) {
+                console.warn('Erro ao vibrar dispositivo:', e);
+            }
+        }
+
+        // Inicializar contexto de áudio
+        function initAudioContext() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {
+                console.warn('Web Audio API não suportada:', e);
+            }
+        }
+
+        // Iniciar batidas binaurais com tons guia de 174 Hz
+        function startBinauralBeats() {
+            if (!audioEnabled || !audioContext || isBinauralPlaying) return;
+
+            try {
+                // Criar osciladores para cada ouvido
+                binauralOscillatorLeft = audioContext.createOscillator();
+                binauralOscillatorRight = audioContext.createOscillator();
+                
+                // Criar nó de ganho (volume) para controle
+                binauralGainNode = audioContext.createGain();
+                
+                // Criar panner para separar os canais (esquerdo/direito)
+                const pannerLeft = audioContext.createStereoPanner();
+                const pannerRight = audioContext.createStereoPanner();
+                
+                // Posicionar completamente à esquerda e à direita
+                pannerLeft.pan.value = -1;  // Totalmente à esquerda
+                pannerRight.pan.value = 1;   // Totalmente à direita
+                
+                // Conectar oscilador esquerdo
+                binauralOscillatorLeft.connect(pannerLeft);
+                pannerLeft.connect(binauralGainNode);
+                
+                // Conectar oscilador direito
+                binauralOscillatorRight.connect(pannerRight);
+                pannerRight.connect(binauralGainNode);
+                
+                // Conectar ao destino final
+                binauralGainNode.connect(audioContext.destination);
+                
+                // Configurar frequências:
+                // Esquerdo: 174 Hz (tom guia Solfeggio)
+                // Direito: 179 Hz (cria batida binaural de 5 Hz, no range 4-6 Hz)
+                binauralOscillatorLeft.frequency.setValueAtTime(174, audioContext.currentTime);
+                binauralOscillatorRight.frequency.setValueAtTime(179, audioContext.currentTime);
+                
+                // Tipo de onda senoidal para som suave
+                binauralOscillatorLeft.type = 'sine';
+                binauralOscillatorRight.type = 'sine';
+                
+                // Configurar volume baixo com fade in suave
+                const now = audioContext.currentTime;
+                binauralGainNode.gain.setValueAtTime(0, now);
+                binauralGainNode.gain.linearRampToValueAtTime(0.08, now + 2); // Fade in de 2 segundos, volume bem baixo
+                
+                // Iniciar os osciladores
+                binauralOscillatorLeft.start(now);
+                binauralOscillatorRight.start(now);
+                
+                isBinauralPlaying = true;
+            } catch (e) {
+                console.warn('Erro ao iniciar batidas binaurais:', e);
+            }
+        }
+
+        // Parar batidas binaurais
+        function stopBinauralBeats() {
+            if (!isBinauralPlaying || !audioContext) return;
+
+            try {
+                const now = audioContext.currentTime;
+                
+                // Fade out suave de 1.5 segundos
+                if (binauralGainNode) {
+                    binauralGainNode.gain.setValueAtTime(binauralGainNode.gain.value, now);
+                    binauralGainNode.gain.linearRampToValueAtTime(0.001, now + 1.5);
+                }
+                
+                // Parar os osciladores após o fade out
+                setTimeout(() => {
+                    if (binauralOscillatorLeft) {
+                        binauralOscillatorLeft.stop();
+                        binauralOscillatorLeft = null;
+                    }
+                    if (binauralOscillatorRight) {
+                        binauralOscillatorRight.stop();
+                        binauralOscillatorRight = null;
+                    }
+                    binauralGainNode = null;
+                    isBinauralPlaying = false;
+                }, 1500);
+            } catch (e) {
+                console.warn('Erro ao parar batidas binaurais:', e);
+                isBinauralPlaying = false;
+            }
         }
 
         // Atualizar círculo de progresso
@@ -784,6 +1009,9 @@
             if (!isRunning) {
                 isRunning = true;
                 
+                // Iniciar batidas binaurais quando o timer começa
+                startBinauralBeats();
+                
                 // Definir intervalo atual se não estiver definido
                 if (currentTargetInterval === 0 && resetIntervals.length > 0) {
                     const sortedIntervals = [...resetIntervals].sort((a, b) => a - b);
@@ -802,7 +1030,14 @@
                     
                     // Verificar se chegou no intervalo atual
                     if (resetIntervals.length > 0 && seconds >= currentTargetInterval) {
-                        pauseTimer();
+                        pauseTimer(); // Isso também para as batidas binaurais
+
+
+                        setTimeout(() => {
+                            playTimerSound();
+                            vibrateDevice();
+                        }, 1000);
+
                         setTimeout(() => {
                             // Avançar para o próximo intervalo
                             const sortedIntervals = [...resetIntervals].sort((a, b) => a - b);
@@ -814,8 +1049,9 @@
                             updateDisplay();
                             updateIntervalsIndicator();
                             updateIntervalsConfig();
-                            startTimer();
-                        }, 1000);
+
+                            startTimer(); // Isso também reinicia as batidas binaurais
+                        }, 1400); // Ajustado para 1400ms para acomodar o fade out de 1 segundo
                     }
                 }, 1000);
             }
@@ -828,6 +1064,9 @@
                 clearInterval(intervalId);
                 intervalId = null;
             }
+            
+            // Parar batidas binaurais quando o timer pausa
+            stopBinauralBeats();
         }
 
         // Resetar cronômetro
@@ -924,6 +1163,48 @@
                 localStorage.setItem('breathTimerIntervals', JSON.stringify(resetIntervals));
             } catch (e) {
                 console.warn('Não foi possível salvar intervalos no localStorage:', e);
+            }
+        }
+
+        function saveAudioPreference() {
+            try {
+                localStorage.setItem('breathTimerAudioEnabled', JSON.stringify(audioEnabled));
+            } catch (e) {
+                console.warn('Não foi possível salvar preferência de áudio no localStorage:', e);
+            }
+        }
+
+        function loadAudioPreference() {
+            try {
+                const saved = localStorage.getItem('breathTimerAudioEnabled');
+                if (saved !== null) {
+                    audioEnabled = JSON.parse(saved);
+                    audioToggle.checked = audioEnabled;
+                }
+            } catch (e) {
+                console.warn('Não foi possível carregar preferência de áudio do localStorage:', e);
+                audioEnabled = false;
+            }
+        }
+
+        function saveVibrationPreference() {
+            try {
+                localStorage.setItem('breathTimerVibrationEnabled', JSON.stringify(vibrationEnabled));
+            } catch (e) {
+                console.warn('Não foi possível salvar preferência de vibração no localStorage:', e);
+            }
+        }
+
+        function loadVibrationPreference() {
+            try {
+                const saved = localStorage.getItem('breathTimerVibrationEnabled');
+                if (saved !== null) {
+                    vibrationEnabled = JSON.parse(saved);
+                    vibrationToggle.checked = vibrationEnabled;
+                }
+            } catch (e) {
+                console.warn('Não foi possível carregar preferência de vibração do localStorage:', e);
+                vibrationEnabled = false;
             }
         }
 
@@ -1032,9 +1313,33 @@
         preset5sBtn.addEventListener('click', setPreset5s);
         preset478Btn.addEventListener('click', setPreset478);
 
+        // Toggle de áudio
+        audioToggle.addEventListener('change', (e) => {
+            audioEnabled = e.target.checked;
+            saveAudioPreference();
+            
+            // Inicializar contexto de áudio se habilitado
+            if (audioEnabled && !audioContext) {
+                initAudioContext();
+            }
+        });
+
+        // Toggle de vibração
+        vibrationToggle.addEventListener('change', (e) => {
+            vibrationEnabled = e.target.checked;
+            saveVibrationPreference();
+        });
+
         // Inicialização
         updateDisplay();
         loadIntervals();
+        loadAudioPreference();
+        loadVibrationPreference();
+        
+        // Inicializar contexto de áudio se habilitado
+        if (audioEnabled) {
+            initAudioContext();
+        }
     </script>
 </body>
 </html>
